@@ -1,0 +1,116 @@
+button.translation-time {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding: 4px 7px;
+  line-height: 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--subtle);
+}
+button.translation-time:is(:hover, :focus-visible) {
+  color: var(--purple);
+  background: var(--purple-wash);
+}
+.screen-output > .translation-time {
+  margin-left: 8px;
+}
+dialog.time-dialog {
+  width: min(384px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  margin: auto;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  box-shadow: 0 16px 64px #10142e30;
+  background: var(--card);
+  text-align: left;
+  line-height: 1.45;
+  font-size: var(--text-ui);
+  font-weight: 400;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+.time-dialog::backdrop {
+  background: #13193055;
+}
+.time-dialog > header,
+.time-dialog .time-total {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.time-dialog > header > svg {
+  color: var(--purple);
+}
+.time-dialog > header h2 {
+  font-size: var(--text-body);
+  margin: 0 auto 0 0;
+  font-weight: 650;
+}
+.time-dialog .time-total {
+  justify-content: space-between;
+  margin-top: 14px;
+  padding: 10px 12px;
+  color: var(--purple);
+  background: var(--purple-wash);
+  border-radius: 10px;
+  font-weight: 600;
+}
+.time-total strong {
+  font-size: 18px;
+}
+.time-dialog dl {
+  margin: 16px 0 2px;
+}
+.time-dialog .time-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px 8px;
+  margin-top: 12px;
+}
+.time-stage dd {
+  margin: 0;
+  font-weight: 650;
+}
+.time-track {
+  grid-column: 1/-1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  overflow: hidden;
+}
+.time-track span {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  border-radius: inherit;
+}
+dialog.time-dialog p {
+  color: var(--muted);
+  font-size: var(--text-small);
+  margin: 12px 0 0;
+  line-height: 1.45;
+}
+.time-dialog .time-hint {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+@media (max-height: 500px) {
+  dialog.time-dialog {
+    padding: 12px 16px;
+  }
+  .time-dialog .time-stage,
+  .time-dialog .time-total,
+  .time-dialog dl {
+    margin-top: 9px;
+  }
+}

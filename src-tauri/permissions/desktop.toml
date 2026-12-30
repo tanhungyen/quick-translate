@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-desktop-controls"
+description = "Synchronize local desktop settings and control windows from the main editor."
+commands.allow = ["desktop_sync", "desktop_action", "desktop_startup"]
+
+[[permission]]
+identifier = "allow-quick-request"
+description = "Use the compact editor's bounded clipboard and window actions."
+commands.allow = ["quick_request"]

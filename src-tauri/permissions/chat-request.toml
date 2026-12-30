@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-chat-request"
+description = "Profile management in main only. Quick may list, translate text and cancel its own requests."
+commands.allow = ["chat_request"]

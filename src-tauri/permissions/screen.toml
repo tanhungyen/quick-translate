@@ -1,0 +1,9 @@
+[[permission]]
+identifier = "allow-screen-controls"
+description = "Manage the shortcut, launch native selection and present the result from the local main window."
+commands.allow = ["screen_shortcut", "screen_capture", "screen_window"]
+
+[[permission]]
+identifier = "allow-screen-action"
+description = "Send a fixed result-window action to the main window."
+commands.allow = ["screen_action"]

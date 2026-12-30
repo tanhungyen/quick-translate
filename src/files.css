@@ -1,0 +1,328 @@
+.file-view {
+  max-width: none;
+}
+.file-view:has(.file-empty-studio) {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 103px);
+}
+.file-empty-studio {
+  flex: 1;
+}
+.file-view h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.file-import {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.file-import-loaded {
+  padding: 10px 16px;
+}
+.file-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.file-toolbar .file-import {
+  flex: 1 0 100%;
+  order: -1;
+}
+.file-import .file-picker {
+  margin-left: auto;
+}
+.file-options {
+  margin: 20px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+.file-empty-studio {
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.file-empty-import {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  padding: 22px;
+}
+.file-toolbar {
+  margin: 16px -22px -22px;
+  border-radius: 0 0 14px 14px;
+}
+.file-toolbar .file-actions {
+  margin-left: auto;
+}
+.file-fields .language-select-wrap select {
+  font-size: var(--text-ui);
+  font-family: var(--font-ui);
+}
+.file-options h2 {
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.file-fields,
+.file-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.file-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  min-height: 61px;
+  padding: 12px 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.file-fields legend {
+  padding: 0;
+  margin-bottom: 7px;
+  font-size: var(--text-small);
+}
+.file-fields .language-side {
+  padding: 0;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.file-fields .target-side {
+  padding-left: 16px;
+}
+.file-options > .file-fields {
+  margin: -22px -22px 16px;
+}
+.file-fields .language-select-wrap {
+  min-width: 0;
+}
+.file-fields .language-select-wrap select {
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 0 18px 0 0;
+  font-size: var(--text-ui);
+  font-weight: 700;
+}
+.file-fields > label > select {
+  min-height: 40px;
+  font-size: var(--text-ui);
+}
+.file-advanced {
+  margin-bottom: 16px;
+}
+.file-advanced summary,
+.file-content summary,
+.file-review-options summary {
+  cursor: pointer;
+  color: var(--purple);
+  font-size: var(--text-ui);
+  font-weight: 600;
+}
+.file-advanced[open] summary {
+  margin-bottom: 14px;
+}
+.file-actions [role='status'] {
+  margin-left: auto;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.file-review-options {
+  padding-block: 14px;
+}
+.file-options label,
+.rules-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: var(--text-small);
+}
+.file-options textarea {
+  width: 100%;
+  min-height: 72px;
+  margin-top: 6px;
+}
+.file-options input[type='number'] {
+  width: 100px;
+}
+.file-options progress {
+  width: 100%;
+  margin-top: 16px;
+  accent-color: #5149d2;
+}
+.file-hint {
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.file-content[open] > summary {
+  margin-bottom: 14px;
+}
+.file-segments {
+  display: grid;
+  gap: 14px;
+}
+.file-segment {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.file-segment header {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.file-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.file-columns pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  min-width: 0;
+}
+.file-review {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  white-space: pre-wrap;
+}
+.rules-panel {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  min-width: 0;
+}
+.rules-toolbar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.rules-filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.rules-entry {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 8px;
+}
+.rules-entry input:not([type='checkbox']),
+.rules-entry select {
+  width: 100%;
+  min-width: 0;
+}
+.rules-entry .rules-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rules-entry .rules-toggles {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.rules-entry .rules-toggles label {
+  flex-direction: row;
+}
+.rules-panel textarea {
+  font-size: var(--text-ui);
+  width: 100%;
+  min-height: 180px;
+}
+.rules-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--text-small);
+}
+.rules-entry.conflict {
+  border-left: 3px solid #d94444;
+  padding-left: 10px;
+}
+.style-extra-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.style-extra-options label:has(input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.style-modal {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.styles-layout > .rules-panel {
+  max-height: calc(100vh - 170px);
+  overflow: auto;
+}
+@media (max-width: 1100px) {
+  .styles-layout {
+    grid-template-columns: 1fr;
+  }
+  .styles-layout > .rules-panel {
+    max-height: none;
+  }
+}
+@media (max-width: 740px) {
+  .file-columns,
+  .rules-filters,
+  .style-extra-options {
+    grid-template-columns: 1fr;
+  }
+  .file-fields {
+    grid-template-columns: 1fr;
+  }
+}
+
+.file-options textarea,
+.file-options input,
+.file-options select,
+.rules-panel input:not([type='checkbox']),
+.rules-panel select,
+.rules-panel textarea {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 8px;
+}
+.file-fields fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.file-import label,
+.rules-toolbar label {
+  cursor: pointer;
+}

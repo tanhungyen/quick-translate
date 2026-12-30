@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default desktop permissions for Quick Translate",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "allow-gemini-key",
+    "allow-gemini-request",
+    "allow-screen-controls",
+    "allow-desktop-controls",
+    "allow-chat-request",
+    "allow-history-request",
+    "allow-file-request"
+  ]
+}

@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-file-request"
+description = "Export selected text formats through a native Save As dialog."
+commands.allow = ["file_request"]

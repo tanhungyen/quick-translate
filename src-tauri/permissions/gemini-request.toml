@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-gemini-request"
+description = "List and check Gemini models, test a sample, translate text or a prepared image, or cancel a pending request."
+commands.allow = ["gemini_request"]

@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-history-request"
+description = "Main manages encrypted history. Quick can only begin and append a one-use permit."
+commands.allow = ["history_request"]

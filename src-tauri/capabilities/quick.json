@@ -1,0 +1,14 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "quick",
+  "description": "Fixed operations for the local compact editor. No filesystem, screen capture or credential management.",
+  "windows": ["quick"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-quick-request",
+    "allow-gemini-request",
+    "allow-chat-request",
+    "allow-history-request"
+  ]
+}

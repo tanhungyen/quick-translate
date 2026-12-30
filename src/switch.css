@@ -1,0 +1,121 @@
+.switch-dialog {
+  width: min(440px, 92vw);
+  max-height: 85dvh;
+  position: fixed;
+  margin: auto;
+  background: var(--card);
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 16px 56px #10163435;
+  white-space: normal;
+  text-align: left;
+  font-size: var(--text-ui);
+}
+.switch-dialog::backdrop {
+  background: #13183255;
+}
+.switch-dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 17px;
+}
+.switch-dialog p {
+  color: var(--muted);
+  margin: 10px 0;
+  line-height: 1.5;
+}
+.switch-options {
+  max-height: 48dvh;
+  overflow: auto;
+  margin-bottom: 12px;
+}
+.switch-options button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: transparent;
+  color: var(--ink);
+  margin-bottom: 3px;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  padding: 10px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.switch-options small {
+  color: var(--muted);
+  line-height: 1.45;
+}
+.switch-options button:hover,
+.switch-options button[aria-pressed='true'] {
+  background: var(--purple-wash);
+  color: var(--purple);
+}
+.switch-options button[aria-pressed='true'] {
+  box-shadow: inset 3px 0 var(--purple);
+}
+.switch-options button:disabled {
+  opacity: 0.6;
+}
+.result-pane .pane-caption {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 48%;
+  flex-shrink: 0;
+}
+.result-pane .pane-top {
+  gap: 6px;
+}
+@media (max-width: 1100px) {
+  .result-pane .pane-caption {
+    max-width: 38%;
+  }
+}
+.image-notice {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.origin-note {
+  display: block;
+  font: 600 var(--text-small)/1.5 var(--font-ui);
+  color: var(--purple);
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+.retry-countdown {
+  margin: 4px 0;
+  font-size: var(--text-ui);
+  line-height: 1.45;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.retry-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.result-update:has(.retry-actions) {
+  flex-direction: column;
+  overflow: auto;
+  max-height: 45%;
+}
+.retry-service {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.image-reading .retry-service {
+  align-self: start;
+}
+.switch-options button:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: -2px;
+}

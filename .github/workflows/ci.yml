@@ -1,0 +1,40 @@
+name: Quick Translate CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Check Rust formatting
+        if: runner.os == 'Windows'
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - name: Run Rust tests
+        if: runner.os == 'Windows'
+        run: cargo test --manifest-path src-tauri/Cargo.toml --locked
+      - name: Check Rust warnings
+        if: runner.os == 'Windows'
+        run: cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings
+      - name: Build Windows executable and MSI
+        if: runner.os == 'Windows'
+        run: npm run desktop:bundle
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: Quick-Translate-Windows-x64
+          path: |
+            src-tauri/target/release/quick-translate.exe
+            src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error

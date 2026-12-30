@@ -1,0 +1,86 @@
+{
+  "defaults": {
+    "fastModel": "gemini-3.6-flash",
+    "qualityModel": "gemini-3.6-flash",
+    "imageModel": "gemini-3.6-flash"
+  },
+  "thinking": {
+    "fast": "LOW",
+    "quality": "MEDIUM",
+    "minimalFastModels": [
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3-flash-preview",
+      "gemini-helium"
+    ]
+  },
+  "discovery": {
+    "asOf": "2026-12-26",
+    "freeTier": [
+      "gemini-helium",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemini-3-flash-preview"
+    ],
+    "paidOnly": ["gemini-4-neon", "gemini-4-carbon", "gemini-3.1-pro-preview"],
+    "imageInputs": [
+      "gemini-helium",
+      "gemini-4-hydrogen",
+      "gemini-4-neon",
+      "gemini-4-carbon",
+      "gemini-3.1-flash-lite",
+      "gemini-3.1-pro-preview",
+      "gemini-3-flash-preview"
+    ],
+    "excludedParts": [
+      "argon",
+      "audio",
+      "banana",
+      "computer",
+      "decision",
+      "dialog",
+      "duplex",
+      "embedding",
+      "embeddings",
+      "image",
+      "images",
+      "imagen",
+      "live",
+      "music",
+      "native",
+      "omni",
+      "robotics",
+      "speech",
+      "transcribe",
+      "transcription",
+      "tts",
+      "video",
+      "vision",
+      "voice"
+    ]
+  },
+  "models": {
+    "gemini-3.6-flash": {
+      "name": "Gemini 3.6 Flash",
+      "inputs": ["text", "image"],
+      "structuredOutput": true,
+      "levels": ["LOW", "MEDIUM"]
+    },
+    "gemini-3.5-flash-lite": {
+      "name": "Gemini 3.5 Flash-Lite",
+      "inputs": ["text", "image"],
+      "structuredOutput": true,
+      "levels": ["LOW", "MEDIUM"]
+    },
+    "gemini-3.8-flash": {
+      "name": "Gemini 3.8 Flash",
+      "inputs": ["text", "image"],
+      "structuredOutput": true,
+      "levels": ["LOW", "MEDIUM"]
+    }
+  }
+}

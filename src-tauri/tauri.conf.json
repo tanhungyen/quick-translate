@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Quick Translate",
+  "version": "1.0.0-rc.1",
+  "identifier": "com.quicktranslate.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Quick Translate",
+        "width": 1260,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 680,
+        "dragDropEnabled": false,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' http://127.0.0.1:8787 http://ipc.localhost/gemini_key http://ipc.localhost/gemini_request http://ipc.localhost/screen_shortcut http://ipc.localhost/screen_capture http://ipc.localhost/screen_window http://ipc.localhost/screen_action http://ipc.localhost/desktop_sync http://ipc.localhost/desktop_action http://ipc.localhost/desktop_startup http://ipc.localhost/quick_request http://ipc.localhost/chat_request http://ipc.localhost/history_request http://ipc.localhost/file_request; img-src 'self' data: blob:; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi"],
+    "publisher": "Quick Translate",
+    "shortDescription": "Translate text, images, screen regions and documents",
+    "resources": {
+      "../LICENSE": "LICENSE.txt",
+      "../public/ocr/NOTICE.txt": "ocr/NOTICE.txt",
+      "../public/ocr/LICENSE.txt": "ocr/LICENSE.txt"
+    },
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "wix": {
+        "version": "0.99.1",
+        "upgradeCode": "d08dc027-bae2-5070-8f02-8ca34030493e",
+        "language": "en-US"
+      }
+    },
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

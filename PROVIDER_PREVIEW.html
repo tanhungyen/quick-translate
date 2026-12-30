@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+  />
+  <title>Quick Translate · Bản mẫu nhà cung cấp</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color-scheme: dark;
+      --bg: #16171c;
+      --card: #202127;
+      --field: #191a20;
+      --line: #393b45;
+      --fg: #f3f2fb;
+      --muted: #b2b4c4;
+      --accent: #beb6ff;
+      --tint: #2d2a44;
+      background: var(--bg);
+      color: var(--fg);
+      font:
+        14px/1.55 'Segoe UI',
+        sans-serif;
+    }
+    body.light {
+      color-scheme: light;
+      --bg: #f5f6fb;
+      --card: white;
+      --field: #fafaff;
+      --line: #dadce9;
+      --fg: #202337;
+      --muted: #60647b;
+      --accent: #5141bf;
+      --tint: #efeefe;
+    }
+    main {
+      max-width: 1060px;
+      margin: 5vh auto;
+      padding: 22px;
+    }
+    header,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 {
+      font-size: 29px;
+      letter-spacing: -0.6px;
+      margin: 9px 0 2px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+    p {
+      color: var(--muted);
+      margin: 5px 0 20px;
+    }
+    small {
+      color: var(--muted);
+      font-size: 12px;
+      display: block;
+    }
+    b {
+      color: var(--accent);
+      font-size: 13px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: 33% 1fr;
+      gap: 18px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 21px;
+      min-width: 0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+      background: var(--field);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 13px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover,
+    :focus-visible {
+      outline: 2px solid var(--accent);
+    }
+    .primary {
+      background: #6554cf;
+      color: white;
+      border-color: transparent;
+    }
+    #list button {
+      display: block;
+      width: 100%;
+      margin: 11px 0;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+    #list button[aria-pressed='true'] {
+      background: var(--tint);
+      border-color: var(--accent);
+    }
+    #list b {
+      display: block;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+    label,
+    .key {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: center;
+      margin: 13px 0;
+      gap: 8px;
+    }
+    input,
+    select {
+      width: 100%;
+      min-width: 0;
+    }
+    input[type='checkbox'] {
+      width: auto;
+      accent-color: #826ff0;
+    }
+    label.opt {
+      display: flex;
+      gap: 6px;
+    }
+    #msg {
+      padding: 12px 14px;
+      background: var(--tint);
+      color: var(--accent);
+      border-radius: 10px;
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 17px;
+    }
+    #new {
+      color: var(--accent);
+      width: 100%;
+    }
+    aside {
+      margin-top: 20px;
+      color: var(--muted);
+    }
+    [hidden] {
+      display: none !important;
+    }
+    @media (max-width: 760px) {
+      article {
+        grid-template-columns: 1fr;
+      }
+      main {
+        margin: 0;
+        padding: 12px;
+      }
+      section {
+        padding: 16px;
+      }
+      label,
+      .key {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+  <main>
+    <header><b>QUICK TRANSLATE　 /　 CÀI ĐẶT</b><button id="theme">Giao diện sáng</button></header>
+    <h1>Nhà cung cấp dịch vụ</h1>
+    <p>
+      Bản mẫu v0.5.x · Mọi thao tác đều mô phỏng. Không kết nối mạng, không nhập khóa thật. Tải lại
+      để đặt lại dữ liệu.
+    </p>
+    <article>
+      <section>
+        <h2>Kết nối đã lưu</h2>
+        <div id="list"></div>
+        <button id="new">＋ Thêm kết nối</button>
+        <aside>Chọn một kết nối để xem chi tiết hoặc đặt làm mặc định.</aside>
+      </section>
+      <section>
+        <div class="row">
+          <h2 id="title">Thêm kết nối</h2>
+          <b id="tag">Dịch văn bản</b>
+        </div>
+        <p id="desc">Dùng cho máy chủ hỗ trợ Chat Completions.</p>
+        <label
+          >Dịch vụ<select id="service">
+            <option>Máy chủ riêng · OpenAI-compatible</option>
+            <option>Google Gemini</option>
+          </select></label
+        >
+        <label
+          >Tên kết nối<input
+            id="name"
+            maxlength="56"
+            autocomplete="off"
+            placeholder="VD. Máy ở nhà"
+        /></label>
+        <label id="address"
+          >Địa chỉ API<input
+            id="url"
+            autocomplete="off"
+            maxlength="300"
+            placeholder="http://127.0.0.1:8080/v1"
+        /></label>
+        <div class="key">
+          <span>Khóa API</span>
+          <div class="row"><span id="status"></span><button id="key">Dùng khóa mẫu</button></div>
+        </div>
+        <label
+          >Mô hình<input
+            id="model"
+            maxlength="128"
+            autocomplete="off"
+            placeholder="Tên mô hình trên máy chủ"
+        /></label>
+        <label class="opt"><input id="active" type="checkbox" />Đặt làm kết nối mặc định</label>
+        <div id="msg" role="status"></div>
+        <footer>
+          <button id="test">Kiểm tra kết nối</button>
+          <div class="row">
+            <button id="sample">Dịch thử</button><button class="primary" id="save">＋ Thêm</button>
+          </div>
+        </footer>
+      </section>
+    </article>
+    <aside>
+      Khi dịch lỗi, giữ lại nội dung và cho phép chọn <b>Dịch bằng…</b> trước khi gửi sang dịch vụ
+      khác.
+    </aside>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id)
+    const rows = [
+      { name: 'Google Gemini', type: 1, url: '', model: 'Gemini · Nhanh', key: true },
+      {
+        name: 'Máy ở nhà',
+        type: 0,
+        url: 'http://127.0.0.1:8080/v1',
+        model: 'local-chat',
+        key: false,
+      },
+    ]
+    let selected = -1,
+      active = 0,
+      key = false
+    function list() {
+      $('list').replaceChildren()
+      rows.forEach((r, i) => {
+        const btn = document.createElement('button')
+        btn.textContent = r.name
+        btn.setAttribute('aria-pressed', String(i === selected))
+        const sub = document.createElement('small')
+        sub.textContent = r.model
+        btn.append(sub)
+        if (i === active) {
+          const b = document.createElement('b')
+          b.textContent = '✓ Mặc định'
+          btn.append(b)
+        }
+        btn.onclick = () => edit(i)
+        $('list').append(btn)
+      })
+    }
+    function refresh() {
+      const g = $('service').selectedIndex === 1
+      $('address').hidden = g
+      $('tag').textContent = g ? 'Văn bản và ảnh' : 'Dịch văn bản'
+      $('desc').textContent = g
+        ? 'Địa chỉ Google cố định. Bản mẫu chỉ hiển thị mô hình Nhanh.'
+        : 'Địa chỉ gốc gồm tiền tố API, ví dụ /v1. Dùng HTTPS cho máy chủ khác.'
+      $('key').textContent = key ? 'Bỏ khóa mẫu' : 'Dùng khóa mẫu'
+      $('status').textContent = key ? 'Đã liên kết khóa mẫu' : g ? 'Cần khóa' : 'Không bắt buộc'
+      $('msg').textContent = 'Chưa kiểm tra · Kiểm tra kết nối và dịch thử là hai bước riêng.'
+    }
+    function edit(i) {
+      selected = i
+      const r = rows[i] || { name: '', url: '', model: '', type: 0, key: false }
+      for (const id of ['name', 'url', 'model']) $(id).value = r[id]
+      $('service').selectedIndex = r.type
+      $('service').disabled = i >= 0
+      key = r.key
+      $('active').checked = i === active
+      $('active').disabled = i === active
+      $('title').textContent = i < 0 ? 'Thêm kết nối' : 'Chi tiết kết nối'
+      $('save').textContent = i < 0 ? '＋ Thêm' : 'Lưu thay đổi'
+      list()
+      refresh()
+    }
+    function read() {
+      const r = { type: $('service').selectedIndex, key }
+      for (const id of ['name', 'url', 'model']) r[id] = $(id).value.trim()
+      if (!r.name || !r.model) throw Error('Nhập tên kết nối và mô hình.')
+      if (rows.some((v, i) => i !== selected && v.name.toLowerCase() === r.name.toLowerCase()))
+        throw Error('Tên đã có. Hãy chọn tên khác.')
+      if (r.type) {
+        r.url = ''
+        if (!key) throw Error('Gemini cần khóa mẫu.')
+      } else {
+        let u
+        try {
+          u = new URL(r.url)
+        } catch {
+          throw Error('Nhập địa chỉ API đầy đủ.')
+        }
+        if (u.username || u.password || u.search || u.hash)
+          throw Error('Bỏ thông tin đăng nhập, tham số và phần đánh dấu khỏi URL.')
+        if (
+          u.protocol !== 'https:' &&
+          !(
+            u.protocol === 'http:' &&
+            ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname) &&
+            !key
+          )
+        )
+          throw Error('Cần HTTPS. HTTP chỉ dành cho máy này khi không có khóa.')
+      }
+      return r
+    }
+    for (const id of ['name', 'url', 'model'])
+      $(id).oninput = () => {
+        if (id === 'url') key = false
+        refresh()
+      }
+    $('service').onchange = () => {
+      key = false
+      $('url').value = ''
+      $('model').value = ''
+      refresh()
+    }
+    $('new').onclick = () => {
+      edit(-1)
+      $('name').focus()
+    }
+    $('key').onclick = () => {
+      key = !key
+      refresh()
+    }
+    $('theme').onclick = () => {
+      $('theme').textContent = document.body.classList.toggle('light')
+        ? 'Giao diện tối'
+        : 'Giao diện sáng'
+    }
+    for (const id of ['save', 'test', 'sample'])
+      $(id).onclick = () => {
+        try {
+          const r = read()
+          if (id === 'save') {
+            const i = selected < 0 ? rows.length : selected
+            rows[i] = r
+            if ($('active').checked) active = i
+            edit(i)
+            $('msg').textContent =
+              'Đã lưu trong bản mẫu. Tải lại trang sẽ khôi phục dữ liệu ban đầu.'
+          } else
+            $('msg').textContent =
+              id === 'test'
+                ? 'Cấu hình hợp lệ trong bản mẫu. Chưa kiểm tra máy chủ thật.'
+                : 'Mô phỏng xác nhận · Gửi “Hello!” tới ' +
+                  (r.url || 'Google Gemini') +
+                  ' qua ' +
+                  r.model +
+                  '? Có thể phát sinh phí. Bản mẫu không gửi.'
+        } catch (e) {
+          $('msg').textContent = e.message
+        }
+      }
+    edit(-1)
+  </script>
+</html>

@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "allow-gemini-key"
+description = "Check the local Gemini key status or request a native, user-confirmed change."
+commands.allow = ["gemini_key"]
